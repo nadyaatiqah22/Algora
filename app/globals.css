@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   SISTEM TEMA WARM RED GLASSMORPHISM — ALGORA
+   Mode Terang (:root / [data-theme="light"]) & Mode Gelap ([data-theme="dark"])
+============================================================================ */
+:root,
+[data-theme="light"] {
+  --font-heading: 'Fraunces';
+  --font-body: 'Plus Jakarta Sans';
+  --font-mono: 'JetBrains Mono';
+
+  --bg: #FBF4F2;
+  --bg-2: #F3E3E0;
+  --red: #D62839;
+  --red-text: #B3202F;
+  --red-dark: #9B1B30;
+  --red-soft: #B3202F;
+  --red-tint: #FBE3E4;
+  --text: #2B1A1C;
+  --text-2: #6E5558;
+  --gold: #E0A526;
+
+  --surface-solid: rgba(255, 255, 255, 0.92);
+  --surface-subtle: rgba(243, 227, 224, 0.52);
+  --surface-border: rgba(155, 27, 48, 0.12);
+  --table-head: rgba(243, 227, 224, 0.65);
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 28px rgba(155, 27, 48, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --glass-fallback: rgba(255, 255, 255, 0.94);
+
+  --glass-accent-bg: rgba(214, 40, 57, 0.08);
+  --glass-accent-border: rgba(214, 40, 57, 0.30);
+  --glass-accent-fallback: rgba(251, 227, 228, 0.92);
+
+  --success: #166534;
+  --success-bg: rgba(22, 101, 52, 0.10);
+  --success-border: rgba(22, 101, 52, 0.28);
+
+  --warning: #854D0E;
+  --warning-bg: rgba(224, 165, 38, 0.18);
+  --warning-border: rgba(224, 165, 38, 0.45);
+
+  --grid-line: rgba(155, 27, 48, 0.05);
+  --blob-a: rgba(214, 40, 57, 0.14);
+  --blob-b: rgba(155, 27, 48, 0.10);
+  --skeleton-highlight: rgba(255, 255, 255, 0.60);
+  --focus-ring: #9B1B30;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #140A0C;
+  --bg-2: #2A1216;
+  --red: #E63946;
+  --red-text: #FF8A8F;
+  --red-dark: #9B1B30;
+  --red-soft: #FF8A8F;
+  --red-tint: rgba(230, 57, 70, 0.16);
+  --text: #F6EDEA;
+  --text-2: #B9A6A3;
+  --gold: #F2C14E;
+
+  --surface-solid: rgba(20, 10, 12, 0.85);
+  --surface-subtle: rgba(42, 18, 22, 0.72);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --table-head: rgba(42, 18, 22, 0.85);
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --glass-fallback: rgba(32, 14, 18, 0.94);
+
+  --glass-accent-bg: rgba(230, 57, 70, 0.12);
+  --glass-accent-border: rgba(230, 57, 70, 0.35);
+  --glass-accent-fallback: rgba(48, 18, 24, 0.94);
+
+  --success: #86EFAC;
+  --success-bg: rgba(22, 101, 52, 0.28);
+  --success-border: rgba(74, 222, 128, 0.34);
+
+  --warning: #FDE68A;
+  --warning-bg: rgba(242, 193, 78, 0.16);
+  --warning-border: rgba(242, 193, 78, 0.38);
+
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --blob-a: rgba(230, 57, 70, 0.16);
+  --blob-b: rgba(155, 27, 48, 0.18);
+  --skeleton-highlight: rgba(255, 138, 143, 0.10);
+  --focus-ring: #FF8A8F;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-heading), Georgia, serif;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Latar statis: grid halus + lingkaran blur statis (tanpa animasi/partikel) */
+.algora-ambient-bg {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle 420px at 8% 12%, var(--blob-a), transparent 72%),
+    radial-gradient(circle 480px at 92% 18%, var(--blob-b), transparent 74%),
+    radial-gradient(circle 360px at 78% 88%, var(--blob-a), transparent 72%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Lapisan Kaca Fungsional (maks 14px blur, dipakai untuk navbar, modal, ringkasan, sidebar) */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+.glass--accent {
+  background: var(--glass-accent-bg);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--glass-accent-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--glass-fallback);
+  }
+  .glass--accent {
+    background: var(--glass-accent-fallback);
+  }
+}
+
+/* Permukaan solid untuk area baca panjang (soal, materi, tabel, dialog teks) */
+.surface-solid {
+  background: var(--surface-solid);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+.surface-subtle {
+  background: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+}
+
+/* Detail khas: garis tipis merah di tepi kiri kartu aktif */
+.card-active-edge {
+  border-left: 3px solid var(--red) !important;
+}
+
+/* Tombol & Input (radius 10px, target sentuh min 44px, tanpa gradasi) */
+.btn-primary {
+  background-color: var(--red);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  transition: background-color 180ms cubic-bezier(.2,.7,.2,1), transform 180ms cubic-bezier(.2,.7,.2,1);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--red-dark);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  color: var(--text);
+  border: 1px solid var(--glass-accent-border);
+  border-radius: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  transition: background-color 180ms cubic-bezier(.2,.7,.2,1), border-color 180ms cubic-bezier(.2,.7,.2,1);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--red-tint);
+  border-color: var(--red);
+}
+
+.input-warm {
+  background-color: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  min-height: 44px;
+  transition: border-color 180ms cubic-bezier(.2,.7,.2,1);
+}
+.input-warm::placeholder {
+  color: var(--text-2);
+  opacity: 0.8;
+}
+.input-warm:focus {
+  border-color: var(--red);
+  outline: none;
+}
+
+/* Progress bar tipis 6px */
+.progress-track {
+  background-color: var(--red-tint);
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  background-color: var(--red);
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms cubic-bezier(.2,.7,.2,1);
+}
+
+/* Gerakan halus 150-250ms sesuai aturan motion */
+.card-hover {
+  transition: transform 200ms cubic-bezier(.2,.7,.2,1), border-color 200ms cubic-bezier(.2,.7,.2,1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.modal-enter {
+  animation: algoraModalIn 200ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes algoraModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton Loading Hangat (shimmer halus tanpa glow neon) */
+.skeleton {
+  background-color: var(--bg-2);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: algoraShimmer 1.5s linear infinite;
+  border-radius: 10px;
+}
+@keyframes algoraShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
