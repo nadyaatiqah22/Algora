@@ -26,8 +26,8 @@
   --surface-border: rgba(155, 27, 48, 0.12);
   --table-head: rgba(243, 227, 224, 0.65);
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 8px 28px rgba(155, 27, 48, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
   --glass-fallback: rgba(255, 255, 255, 0.94);
 
@@ -137,23 +137,23 @@
   background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* Lapisan Kaca Fungsional (Glassmorphism untuk navbar, modal, ringkasan, sidebar) */
+/* Lapisan Kaca Fungsional (Frosted Ice Glassmorphism untuk navbar, modal, ringkasan, sidebar) */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-border);
   border-radius: 14px;
-  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .glass--accent {
   background: var(--glass-accent-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-accent-border);
   border-radius: 14px;
-  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
@@ -168,9 +168,20 @@
 /* Permukaan solid untuk area baca panjang (soal, materi, tabel, dialog teks) */
 .surface-solid {
   background: var(--surface-solid);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--surface-border);
   border-radius: 14px;
   box-shadow: var(--glass-shadow);
+}
+
+/* Sembunyikan scrollbar visual di dalam modal agar tampilan tetap rapi */
+[role="dialog"] * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+[role="dialog"] *::-webkit-scrollbar {
+  display: none;
 }
 
 .surface-subtle {

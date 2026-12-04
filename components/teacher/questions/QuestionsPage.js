@@ -398,7 +398,7 @@ export default function TeacherQuestionsPage() {
         {/* Modal Buat Soal Baru */}
         {showModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-            <div className="fixed inset-0 bg-black/55" onClick={() => setShowModal(false)} />
+            <div className="fixed inset-0 bg-black/55 backdrop-blur-md" onClick={() => setShowModal(false)} />
             <div className="glass relative z-10 max-w-xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-4 modal-enter">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--surface-border)]">
                 <div className="flex items-center gap-2.5">
@@ -654,7 +654,7 @@ export default function TeacherQuestionsPage() {
 
           return (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-              <div className="fixed inset-0 bg-black/55" onClick={() => setSelectedQuestion(null)} />
+              <div className="fixed inset-0 bg-black/55 backdrop-blur-md" onClick={() => setSelectedQuestion(null)} />
               <div className="glass relative z-10 max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 modal-enter">
                 <div className="flex items-start justify-between gap-3 pb-4 border-b border-[var(--surface-border)]">
                   <div className="space-y-1.5">

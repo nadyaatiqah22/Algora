@@ -373,7 +373,7 @@ export default function TeacherClassesPage() {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="fixed inset-0 bg-black/55" onClick={() => setModalOpen(false)} />
+          <div className="fixed inset-0 bg-black/55 backdrop-blur-md" onClick={() => setModalOpen(false)} />
 
           <div className="glass relative w-full max-w-md p-6 z-10 modal-enter">
             <div className="flex items-center justify-between pb-4 border-b border-[var(--surface-border)]">
