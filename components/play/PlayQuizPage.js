@@ -129,7 +129,7 @@ export default function PlayQuizPage({ params }) {
             router.replace(`/result/${attemptId}`);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }, 3000);
 
     return () => clearInterval(roomPoll);
@@ -199,7 +199,7 @@ export default function PlayQuizPage({ params }) {
       } else if (data.needsRetry) {
         setRetryFeedback(
           data.message ||
-            "Kurang tepat. Pelajari petunjuk AI Scaffolding berikut, lalu coba kerjakan kembali!"
+          "Kurang tepat. Pelajari petunjuk AI Scaffolding berikut, lalu coba kerjakan kembali!"
         );
         if (Array.isArray(data.hints)) {
           setHints(data.hints);
@@ -348,15 +348,15 @@ export default function PlayQuizPage({ params }) {
                 style={
                   timeLeft !== null && timeLeft <= 180
                     ? {
-                        backgroundColor: "var(--red-tint)",
-                        color: "var(--red-text)",
-                        borderColor: "var(--glass-accent-border)",
-                      }
+                      backgroundColor: "var(--red-tint)",
+                      color: "var(--red-text)",
+                      borderColor: "var(--glass-accent-border)",
+                    }
                     : {
-                        backgroundColor: "var(--surface-solid)",
-                        color: "var(--text)",
-                        borderColor: "var(--surface-border)",
-                      }
+                      backgroundColor: "var(--surface-solid)",
+                      color: "var(--text)",
+                      borderColor: "var(--surface-border)",
+                    }
                 }
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -440,11 +440,10 @@ export default function PlayQuizPage({ params }) {
                     <label
                       key={opt.key}
                       onClick={() => setAnswer(opt.key)}
-                      className={`flex items-start gap-3 p-4 min-h-[44px] rounded-[10px] border cursor-pointer transition ${
-                        selected
-                          ? "bg-[var(--red-tint)] border-[var(--red)] card-active-edge"
-                          : "bg-[var(--surface-solid)] border-[var(--surface-border)] hover:border-[var(--red)]"
-                      }`}
+                      className={`flex items-start gap-3 p-4 min-h-[44px] rounded-[10px] border cursor-pointer transition ${selected
+                        ? "bg-[var(--red-tint)] border-[var(--red)] card-active-edge"
+                        : "bg-[var(--surface-solid)] border-[var(--surface-border)] hover:border-[var(--red)]"
+                        }`}
                     >
                       <input
                         type="radio"
@@ -577,7 +576,7 @@ export default function PlayQuizPage({ params }) {
           </div>
 
           <p className="text-xs text-[var(--text-2)] leading-[1.6]">
-            Gunakan bantuan bertahap saat menemui kebuntuan. Tiap tahap mengurangi bobot poin soal sebesar <span className="font-mono font-bold text-[var(--red-text)]">5%</span>.
+            Gunakan bantuan bertahap saat menemui kebuntuan. Tiap tahap mengurangi bobot poin soal sebesar <span className="font-mono font-bold text-[var(--red-text)]">3%</span>.
           </p>
 
           {hints.length > 0 && (
@@ -615,10 +614,9 @@ export default function PlayQuizPage({ params }) {
               <span>
                 {hintLoading
                   ? "Menyusun Petunjuk..."
-                  : `Minta Petunjuk ${hintStep + 1} (${
-                      ["Pemantik", "Konsep", "Struktur", "Contoh", "Solusi Lengkap"][hintStep] ||
-                      "Lanjutan"
-                    })`}
+                  : `Minta Petunjuk ${hintStep + 1} (${["Pemantik", "Konsep", "Struktur", "Contoh", "Solusi Lengkap"][hintStep] ||
+                  "Lanjutan"
+                  })`}
               </span>
             </button>
           ) : (
