@@ -188,7 +188,7 @@ export default function HomePage() {
     },
     {
       q: "Apakah membuka petunjuk AI mengurangi nilai saya?",
-      a: "Ya, setiap 1 langkah petunjuk yang dibuka dikenakan penalti pedagogis sebesar 5% dari bobot soal. Siswa didorong untuk berpikir mandiri terlebih dahulu sebelum membuka petunjuk berikutnya.",
+      a: "Ya, setiap 1 langkah petunjuk yang dibuka dikenakan penalti pedagogis sebesar 3% dari bobot soal. Siswa didorong untuk berpikir mandiri terlebih dahulu sebelum membuka petunjuk berikutnya.",
     },
     {
       q: "Bisakah siswa kembali ke soal sebelumnya?",
@@ -777,7 +777,7 @@ export default function HomePage() {
                   {
                     step: "4",
                     title: "Gunakan AI Scaffolding Secara Bertahap",
-                    desc: "Jika menemui kebuntuan atau jawaban belum tepat, pelajari petunjuk bertahap (penalti 5% per tahap) lalu kirim jawaban ulang.",
+                    desc: "Jika menemui kebuntuan atau jawaban belum tepat, pelajari petunjuk bertahap (penalti 3% per tahap) lalu kirim jawaban ulang.",
                   },
                   {
                     step: "5",
@@ -817,9 +817,8 @@ export default function HomePage() {
                       >
                         <span className="pr-2">{f.q}</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[var(--text-2)] shrink-0 transition-transform ${
-                            isOpen ? "rotate-180 text-[var(--red-text)]" : ""
-                          }`}
+                          className={`w-4 h-4 text-[var(--text-2)] shrink-0 transition-transform ${isOpen ? "rotate-180 text-[var(--red-text)]" : ""
+                            }`}
                         />
                       </button>
                       {isOpen && (
