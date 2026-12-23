@@ -143,7 +143,11 @@ export default function PlayQuizPage({ params }) {
           setIsPaused(Boolean(data.isPaused));
           setPauseReason(data.pauseReason || null);
           if (typeof data.remainingSeconds === "number") {
-            setTimeLeft(data.remainingSeconds);
+            setTimeLeft((prev) =>
+              prev === null || data.isPaused || Math.abs(prev - data.remainingSeconds) > 2
+                ? data.remainingSeconds
+                : prev
+            );
           }
         })
         .catch(() => { });
