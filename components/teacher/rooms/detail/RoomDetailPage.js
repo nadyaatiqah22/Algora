@@ -482,6 +482,15 @@ export default function RoomDetailPage({ params }) {
                         <div className="text-[10px] text-[var(--text-2)]">
                           Durasi: {getElapsedMinutesLabel(att)}
                         </div>
+                        <div
+                          className={`text-[10px] font-semibold ${
+                            (att.tab_leave_count || 0) > 3
+                              ? "text-[var(--red-text)]"
+                              : "text-[var(--text-2)]"
+                          }`}
+                        >
+                          Keluar Tab: {att.tab_leave_count || 0}x
+                        </div>
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">

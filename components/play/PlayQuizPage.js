@@ -34,6 +34,7 @@ export default function PlayQuizPage({ params }) {
   const [hintLoading, setHintLoading] = useState(false);
   const [retryFeedback, setRetryFeedback] = useState("");
   const [isPaused, setIsPaused] = useState(false);
+  const [pauseReason, setPauseReason] = useState(null);
   const [formNotice, setFormNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -131,6 +132,7 @@ export default function PlayQuizPage({ params }) {
             return;
           }
           setIsPaused(Boolean(data.isPaused));
+          setPauseReason(data.pauseReason || null);
           if (typeof data.remainingSeconds === "number") {
             setTimeLeft(data.remainingSeconds);
           }
@@ -140,6 +142,31 @@ export default function PlayQuizPage({ params }) {
 
     return () => clearInterval(roomPoll);
   }, [attemptId]);
+
+  // Deteksi siswa keluar halaman / pindah tab saat mengerjakan
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!document.hidden) return;
+      if (loading || isPaused || attempt?.status !== "in_progress") return;
+
+      fetch("/api/play", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ attemptId, action: "tab_leave" }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.isPaused) {
+            setIsPaused(true);
+            setPauseReason(data.pauseReason || "tab_leave_limit");
+          }
+        })
+        .catch(() => {});
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [attemptId, loading, isPaused, attempt?.status]);
 
   // Request 5-Step Scaffolding Hint
   const handleRequestHint = async () => {
@@ -642,13 +669,17 @@ export default function PlayQuizPage({ params }) {
         >
           <div className="glass max-w-md w-full p-6 text-center space-y-3">
             <div className="w-12 h-12 mx-auto rounded-full bg-[var(--warning-bg)] border border-[var(--warning-border)] flex items-center justify-center text-[var(--warning)] font-bold text-lg">
-              ⏸
+              {pauseReason === "tab_leave_limit" ? "⚠" : "⏸"}
             </div>
             <h2 className="font-display text-lg font-bold text-[var(--text)]">
-              Halaman Anda Sedang Dijeda oleh Guru
+              {pauseReason === "tab_leave_limit"
+                ? "Peringatan: Terdeteksi Keluar Halaman (>3x)"
+                : "Halaman Anda Sedang Dijeda oleh Guru"}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
-              Waktu pengerjaan Anda dihentikan sementara. Anda dapat melanjutkan pengerjaan dengan sisa waktu yang ada setelah guru mengaktifkan kembali sesi Anda.
+              {pauseReason === "tab_leave_limit"
+                ? "Anda terdeteksi meninggalkan halaman pengerjaan lebih dari 3 kali. Sesi dan waktu Anda dijeda otomatis. Silakan hubungi guru untuk mengizinkan Anda melanjutkan pengerjaan."
+                : "Waktu pengerjaan Anda dihentikan sementara. Anda dapat melanjutkan pengerjaan dengan sisa waktu yang ada setelah guru mengaktifkan kembali sesi Anda."}
             </p>
           </div>
         </div>

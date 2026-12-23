@@ -68,6 +68,7 @@ export async function PATCH(req, { params }) {
       await dbService.updateDoc("attempts", id, {
         is_paused: false,
         paused_at: null,
+        pause_reason: null,
         total_paused_ms: totalPausedMs,
       });
       return NextResponse.json({ success: true, is_paused: false, total_paused_ms: totalPausedMs });

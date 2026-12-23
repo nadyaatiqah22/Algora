@@ -164,6 +164,8 @@ export async function GET(req) {
 
   return NextResponse.json({
     isPaused: Boolean(attempt.is_paused),
+    pauseReason: attempt.pause_reason || null,
+    tabLeaveCount: Number(attempt.tab_leave_count || 0),
     remainingSeconds,
     attempt: {
       ...attempt,
@@ -196,11 +198,39 @@ export async function GET(req) {
 // POST: Submit jawaban -> Analisis Pola -> AI Scaffolding (bila salah kali pertama) -> Soal Adaptif Berikutnya
 export async function POST(req) {
   try {
-    const { attemptId, aqId, answer, hintsUsed = 0, forceExpire = false } = await req.json();
+    const { attemptId, aqId, answer, hintsUsed = 0, forceExpire = false, action } = await req.json();
 
     const attempt = await dbService.getDoc("attempts", attemptId);
     if (!attempt) {
       return NextResponse.json({ error: "Attempt tidak ditemukan" }, { status: 404 });
+    }
+
+    // Catat log siswa keluar tab / halaman saat mengerjakan
+    if (action === "tab_leave") {
+      if (attempt.status !== "in_progress" || attempt.is_paused) {
+        return NextResponse.json({
+          tabLeaveCount: Number(attempt.tab_leave_count || 0),
+          isPaused: Boolean(attempt.is_paused),
+          pauseReason: attempt.pause_reason || null,
+        });
+      }
+
+      const nextCount = Number(attempt.tab_leave_count || 0) + 1;
+      const shouldAutoPause = nextCount > 3;
+      const updatePayload = {
+        tab_leave_count: nextCount,
+      };
+      if (shouldAutoPause) {
+        updatePayload.is_paused = true;
+        updatePayload.paused_at = new Date().toISOString();
+        updatePayload.pause_reason = "tab_leave_limit";
+      }
+      await dbService.updateDoc("attempts", attemptId, updatePayload);
+      return NextResponse.json({
+        tabLeaveCount: nextCount,
+        isPaused: shouldAutoPause,
+        pauseReason: shouldAutoPause ? "tab_leave_limit" : null,
+      });
     }
 
     const room = await dbService.getDoc("rooms", attempt.room_id);
