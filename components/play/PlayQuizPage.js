@@ -535,13 +535,18 @@ export default function PlayQuizPage({ params }) {
                 >
                   Tulis Jawaban Singkat Kamu
                 </label>
-                <input
+                <textarea
                   id="shortAnswerInput"
-                  type="text"
+                  rows={2}
                   value={answer}
-                  onChange={(e) => setAnswer(e.target.value)}
+                  onChange={(e) => {
+                    setAnswer(e.target.value);
+                    e.target.style.height = "auto";
+                    e.target.style.height = `${Math.min(e.target.scrollHeight, 220)}px`;
+                  }}
                   placeholder="Ketik jawaban..."
-                  className="input-warm w-full px-4 py-2.5 text-base font-medium"
+                  style={{ minHeight: "52px", maxHeight: "220px" }}
+                  className="input-warm w-full px-4 py-3 text-sm sm:text-base font-medium leading-relaxed resize-none overflow-y-auto break-words whitespace-pre-wrap"
                   required
                 />
               </div>
