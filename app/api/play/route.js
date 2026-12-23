@@ -180,6 +180,7 @@ export async function GET(req) {
           body: activeAq.question_snapshot.body,
           type: activeAq.question_snapshot.type,
           options: activeAq.question_snapshot.options,
+          images: activeAq.question_snapshot.images || [],
           aspect: activeAq.aspect,
           hintsOpened: maxOpenedStep,
           activeHints,

@@ -43,6 +43,7 @@ export default function TeacherQuestionsPage() {
 
   // Short Answer
   const [acceptedWords, setAcceptedWords] = useState("");
+  const [images, setImages] = useState([]);
 
   // Ordering
   const [orderSteps, setOrderSteps] = useState([
@@ -160,6 +161,7 @@ export default function TeacherQuestionsPage() {
         points: Number(points),
         options,
         answer_key,
+        images: images.map((img) => img.dataUrl),
       };
 
       const res = await fetch("/api/teacher/questions", {
@@ -178,6 +180,7 @@ export default function TeacherQuestionsPage() {
         setOptD("");
         setOptE("");
         setAcceptedWords("");
+        setImages([]);
         fetchQuestions();
       } else {
         const errData = await res.json();
@@ -188,6 +191,65 @@ export default function TeacherQuestionsPage() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleImageUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
+
+    const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+    const maxBytes = 5 * 1024 * 1024;
+
+    if (images.length + files.length > 3) {
+      alert("Maksimal 3 gambar per soal.");
+      return;
+    }
+
+    files.forEach((file) => {
+      if (!allowedTypes.includes(file.type)) {
+        alert(`Format ${file.name} tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.`);
+        return;
+      }
+      if (file.size > maxBytes) {
+        alert(`Ukuran ${file.name} melebihi batas 5MB.`);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        setImages((prev) =>
+          prev.length < 3 ? [...prev, { name: file.name, dataUrl: reader.result }] : prev
+        );
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleRemoveImage = (idx) => {
+    setImages((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleReplaceImage = (idx, e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type)) {
+      alert("Format tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Ukuran gambar melebihi batas 5MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setImages((prev) =>
+        prev.map((item, i) => (i === idx ? { name: file.name, dataUrl: reader.result } : item))
+      );
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleDelete = async (id, e) => {
@@ -500,6 +562,63 @@ export default function TeacherQuestionsPage() {
                     className="input-warm w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium"
                     required
                   />
+                </div>
+
+                <div className="space-y-2 border-t border-[var(--surface-border)] pt-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-[var(--text)]">
+                      Gambar Pendukung ({images.length}/3):
+                    </span>
+                    {images.length < 3 && (
+                      <label className="btn-secondary px-3 py-1.5 text-xs font-bold cursor-pointer">
+                        + Upload Gambar
+                        <input
+                          type="file"
+                          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                          multiple
+                          onChange={handleImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[var(--text-2)]">
+                    Format JPG, JPEG, PNG, WEBP • Maks. 5MB per gambar • Maks. 3 gambar/soal
+                  </p>
+                  {images.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                      {images.map((img, idx) => (
+                        <div
+                          key={idx}
+                          className="surface-subtle p-2 rounded-[10px] space-y-2 flex flex-col justify-between"
+                        >
+                          <img
+                            src={img.dataUrl}
+                            alt={img.name || `Preview ${idx + 1}`}
+                            className="w-full h-24 object-contain rounded-[8px] bg-[var(--surface-solid)]"
+                          />
+                          <div className="flex items-center gap-1.5">
+                            <label className="btn-secondary flex-1 text-center py-1 text-[10px] font-bold cursor-pointer">
+                              Ganti
+                              <input
+                                type="file"
+                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                onChange={(e) => handleReplaceImage(idx, e)}
+                                className="hidden"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveImage(idx)}
+                              className="px-2 py-1 rounded-[8px] text-[10px] font-bold bg-[var(--red-tint)] text-[var(--red-text)] cursor-pointer"
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {type === "mcq" && (
