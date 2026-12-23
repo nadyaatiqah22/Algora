@@ -248,6 +248,24 @@ export default function CreateRoomPage() {
               </div>
             </div>
 
+            {selectedPool.length < (Number(questionCount) || 1) && (
+              <div
+                className="p-3.5 rounded-[12px] border text-xs font-semibold flex items-center justify-between gap-3"
+                style={{
+                  backgroundColor: "var(--warning-bg)",
+                  color: "var(--warning)",
+                  borderColor: "var(--warning-border)",
+                }}
+                role="status"
+              >
+                <span>
+                  Perhatian: Anda baru memilih <strong>{selectedPool.length}</strong> soal dari target{" "}
+                  <strong>{Number(questionCount) || 1}</strong> soal yang ditentukan. Pilih minimal{" "}
+                  <strong>{(Number(questionCount) || 1) - selectedPool.length}</strong> soal lagi agar sesuai.
+                </span>
+              </div>
+            )}
+
             {loadingQuestions ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-2" aria-busy="true">
                 {[1, 2, 3, 4].map((n) => (
