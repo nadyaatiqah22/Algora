@@ -149,14 +149,15 @@ export async function GET(req) {
   // Ambil petunjuk yang sudah terbuka untuk soal aktif agar sinkron meski halaman di-reload
   let activeHints = [];
   let maxOpenedStep = activeAq?.hints_opened || 0;
+  let qDoc = null;
   if (activeAq) {
     const qLogs = hintLogs.filter((l) => l.question_id === activeAq.question_id);
     if (qLogs.length > 0) {
       maxOpenedStep = Math.max(maxOpenedStep, ...qLogs.map((l) => Number(l.step || 0)));
     }
-    if (maxOpenedStep > 0) {
-      const qDoc = await dbService.getDoc("questions", activeAq.question_id);
-      if (qDoc?.cached_hints) {
+    if (maxOpenedStep > 0 || !activeAq.question_snapshot?.images) {
+      qDoc = await dbService.getDoc("questions", activeAq.question_id);
+      if (maxOpenedStep > 0 && qDoc?.cached_hints) {
         activeHints = normalizeHintList(qDoc.cached_hints, maxOpenedStep);
       }
     }
@@ -180,7 +181,7 @@ export async function GET(req) {
           body: activeAq.question_snapshot.body,
           type: activeAq.question_snapshot.type,
           options: activeAq.question_snapshot.options,
-          images: activeAq.question_snapshot.images || [],
+          images: activeAq.question_snapshot.images || qDoc?.images || [],
           aspect: activeAq.aspect,
           hintsOpened: maxOpenedStep,
           activeHints,

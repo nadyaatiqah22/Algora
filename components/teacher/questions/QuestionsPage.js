@@ -830,6 +830,22 @@ export default function TeacherQuestionsPage() {
                   <div className="surface-solid p-4 text-sm sm:text-base text-[var(--text)] leading-[1.65] whitespace-pre-line">
                     {q.body}
                   </div>
+                  {Array.isArray(q.images) && q.images.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                      {q.images.map((src, idx) => (
+                        <div
+                          key={idx}
+                          className="surface-subtle p-2 rounded-[12px] flex items-center justify-center overflow-hidden"
+                        >
+                          <img
+                            src={src}
+                            alt={`Gambar soal ${idx + 1}`}
+                            className="w-full max-h-60 object-contain rounded-[8px]"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2">
