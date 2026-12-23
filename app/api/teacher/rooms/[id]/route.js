@@ -10,9 +10,27 @@ export async function GET(req, { params }) {
       return NextResponse.json({ error: "Room tidak ditemukan" }, { status: 404 });
     }
 
-    const allAttempts = await dbService.findWhere("attempts", "room_id", id);
-    const allQuestions = await dbService.getCollection("questions");
+    const [allAttempts, allQuestions, allAttemptQuestions] = await Promise.all([
+      dbService.findWhere("attempts", "room_id", id),
+      dbService.getCollection("questions"),
+      dbService.getCollection("attempt_questions"),
+    ]);
     const poolCount = room.question_ids?.length || allQuestions.length;
+
+    const enrichedAttempts = allAttempts
+      .map((att) => {
+        const aqs = allAttemptQuestions.filter((aq) => aq.attempt_id === att.id);
+        const answeredCount = aqs.filter((aq) => aq.is_answered === true).length;
+        const targetQuestions = Number(
+          room.question_count || att.total_questions || aqs.length || 0
+        );
+        return {
+          ...att,
+          answered_count: answeredCount,
+          target_questions: targetQuestions,
+        };
+      })
+      .sort((a, b) => new Date(b.started_at) - new Date(a.started_at));
 
     return NextResponse.json({
       room: {
@@ -20,7 +38,7 @@ export async function GET(req, { params }) {
         pool_count: poolCount,
         total_participants: allAttempts.length,
       },
-      attempts: allAttempts.sort((a, b) => new Date(b.started_at) - new Date(a.started_at)),
+      attempts: enrichedAttempts,
       serverTime: new Date().toLocaleTimeString("id-ID"),
     });
   } catch (err) {

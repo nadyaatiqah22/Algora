@@ -455,6 +455,10 @@ export default function RoomDetailPage({ params }) {
                             ? "Dijeda"
                             : "Sedang Mengerjakan"}
                         </span>
+                        <div className="text-[11px] font-mono font-semibold text-[var(--text)] mt-1">
+                          {att.answered_count ?? 0} dari{" "}
+                          {att.target_questions ?? data?.room?.question_count ?? 0} soal
+                        </div>
                       </td>
                       <td className="py-3.5 px-4 font-semibold">
                         <span className="font-mono text-[var(--red-text)] font-bold">
