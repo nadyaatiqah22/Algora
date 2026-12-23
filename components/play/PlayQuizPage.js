@@ -51,6 +51,11 @@ export default function PlayQuizPage({ params }) {
 
       setAttempt(data.attempt);
       setActiveQ(data.activeQuestion);
+      setIsPaused(Boolean(data.isPaused));
+      setPauseReason(data.pauseReason || null);
+      if (typeof data.remainingSeconds === "number") {
+        setTimeLeft(data.remainingSeconds);
+      }
 
       if (data.activeQuestion?.type === "ordering" && data.activeQuestion?.options) {
         setOrderItems([...data.activeQuestion.options]);
@@ -79,17 +84,10 @@ export default function PlayQuizPage({ params }) {
   useEffect(() => {
     if (!attempt?.started_at || !attempt?.duration_minutes || isPaused) return;
 
-    const totalSeconds = (attempt.duration_minutes || 45) * 60;
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(attempt.started_at).getTime()) / 1000
-    );
-    const initialRemaining = Math.max(0, totalSeconds - elapsedSeconds);
-
-    setTimeLeft(initialRemaining);
-
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
-        if (prev === null || prev <= 1) {
+        if (prev === null) return null;
+        if (prev <= 1) {
           clearInterval(timer);
           fetch("/api/play", {
             method: "POST",
