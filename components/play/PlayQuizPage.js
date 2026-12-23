@@ -35,6 +35,7 @@ export default function PlayQuizPage({ params }) {
   const [retryFeedback, setRetryFeedback] = useState("");
   const [isPaused, setIsPaused] = useState(false);
   const [pauseReason, setPauseReason] = useState(null);
+  const [showOneMinWarning, setShowOneMinWarning] = useState(false);
   const [formNotice, setFormNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -110,6 +111,16 @@ export default function PlayQuizPage({ params }) {
 
     return () => clearInterval(timer);
   }, [attempt?.started_at, attempt?.duration_minutes, activeQ?.aqId, isPaused]);
+
+  // Notifikasi 1 menit terakhir (muncul maksimal 1x per sesi, tetap konsisten saat refresh)
+  useEffect(() => {
+    if (timeLeft === null || timeLeft <= 0 || timeLeft > 60 || isPaused) return;
+    const storageKey = `algora_1min_warn_${attemptId}`;
+    if (typeof window !== "undefined" && !sessionStorage.getItem(storageKey)) {
+      sessionStorage.setItem(storageKey, "1");
+      setShowOneMinWarning(true);
+    }
+  }, [timeLeft, isPaused, attemptId]);
 
   const formatTimer = (seconds) => {
     if (seconds === null) return "Tanpa batas";
@@ -657,6 +668,35 @@ export default function PlayQuizPage({ params }) {
           )}
         </aside>
       </main>
+
+      {showOneMinWarning && !isPaused && (
+        <div
+          className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-lg animate-bounce"
+          role="alert"
+          aria-live="assertive"
+        >
+          <div className="rounded-[14px] px-4 py-3.5 shadow-2xl border-2 border-[var(--red)] bg-[var(--red)] text-white flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-xl shrink-0">⏳</span>
+              <div>
+                <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wide">
+                  Waktu Pengerjaan Tinggal 1 Menit!
+                </p>
+                <p className="text-[11px] opacity-95">
+                  Segera periksa dan kirimkan jawaban Anda sebelum waktu habis.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowOneMinWarning(false)}
+              className="px-3 py-1.5 rounded-[8px] bg-white text-[var(--red-text)] text-xs font-bold shrink-0 cursor-pointer hover:opacity-90 transition"
+            >
+              Mengerti
+            </button>
+          </div>
+        </div>
+      )}
 
       {isPaused && (
         <div
