@@ -73,13 +73,28 @@ export async function GET(req) {
   const room = await dbService.getDoc("rooms", attempt.room_id);
   const isRoomClosed = room && room.status !== "open" && room.status !== "Open";
 
-  // Cek apakah waktu pengerjaan habis
+  // Cek apakah waktu pengerjaan habis (memperhitungkan waktu jeda)
+  const currentPauseMs =
+    attempt.is_paused && attempt.paused_at
+      ? Math.max(0, Date.now() - new Date(attempt.paused_at).getTime())
+      : 0;
+  const effectiveElapsedMs = attempt.started_at
+    ? Math.max(
+        0,
+        Date.now() -
+          new Date(attempt.started_at).getTime() -
+          Number(attempt.total_paused_ms || 0) -
+          currentPauseMs
+      )
+    : 0;
+  const effectiveElapsedSeconds = Math.floor(effectiveElapsedMs / 1000);
+  const remainingSeconds = attempt.duration_minutes
+    ? Math.max(0, attempt.duration_minutes * 60 - effectiveElapsedSeconds)
+    : null;
+
   let isTimeExpired = false;
-  if (attempt.duration_minutes && attempt.started_at) {
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(attempt.started_at).getTime()) / 1000
-    );
-    if (elapsedSeconds >= attempt.duration_minutes * 60) {
+  if (!attempt.is_paused && attempt.duration_minutes && attempt.started_at) {
+    if (effectiveElapsedSeconds >= attempt.duration_minutes * 60) {
       isTimeExpired = true;
     }
   }
@@ -148,6 +163,8 @@ export async function GET(req) {
   }
 
   return NextResponse.json({
+    isPaused: Boolean(attempt.is_paused),
+    remainingSeconds,
     attempt: {
       ...attempt,
       hints_enabled: room ? room.hints_enabled !== false : true,

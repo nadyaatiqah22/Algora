@@ -33,6 +33,7 @@ export default function PlayQuizPage({ params }) {
   const [hintStep, setHintStep] = useState(0);
   const [hintLoading, setHintLoading] = useState(false);
   const [retryFeedback, setRetryFeedback] = useState("");
+  const [isPaused, setIsPaused] = useState(false);
   const [formNotice, setFormNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -75,7 +76,7 @@ export default function PlayQuizPage({ params }) {
   const [timeLeft, setTimeLeft] = useState(null);
 
   useEffect(() => {
-    if (!attempt?.started_at || !attempt?.duration_minutes) return;
+    if (!attempt?.started_at || !attempt?.duration_minutes || isPaused) return;
 
     const totalSeconds = (attempt.duration_minutes || 45) * 60;
     const elapsedSeconds = Math.floor(
@@ -109,7 +110,7 @@ export default function PlayQuizPage({ params }) {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [attempt?.started_at, attempt?.duration_minutes, activeQ?.aqId]);
+  }, [attempt?.started_at, attempt?.duration_minutes, activeQ?.aqId, isPaused]);
 
   const formatTimer = (seconds) => {
     if (seconds === null) return "Tanpa batas";
@@ -127,6 +128,11 @@ export default function PlayQuizPage({ params }) {
         .then((data) => {
           if (data.isCompleted) {
             router.replace(`/result/${attemptId}`);
+            return;
+          }
+          setIsPaused(Boolean(data.isPaused));
+          if (typeof data.remainingSeconds === "number") {
+            setTimeLeft(data.remainingSeconds);
           }
         })
         .catch(() => { });
@@ -626,6 +632,27 @@ export default function PlayQuizPage({ params }) {
           )}
         </aside>
       </main>
+
+      {isPaused && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sesi Dijeda oleh Guru"
+        >
+          <div className="glass max-w-md w-full p-6 text-center space-y-3">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[var(--warning-bg)] border border-[var(--warning-border)] flex items-center justify-center text-[var(--warning)] font-bold text-lg">
+              ⏸
+            </div>
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
+              Halaman Anda Sedang Dijeda oleh Guru
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+              Waktu pengerjaan Anda dihentikan sementara. Anda dapat melanjutkan pengerjaan dengan sisa waktu yang ada setelah guru mengaktifkan kembali sesi Anda.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

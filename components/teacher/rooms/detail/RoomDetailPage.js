@@ -14,6 +14,8 @@ import {
   RefreshCw,
   Eye,
   CheckCircle2,
+  Pause,
+  Play,
 } from "lucide-react";
 
 export default function RoomDetailPage({ params }) {
@@ -74,6 +76,42 @@ export default function RoomDetailPage({ params }) {
     if (!confirm("Hapus room latihan ini beserta riwayatnya?")) return;
     await fetch(`/api/teacher/rooms?id=${roomId}`, { method: "DELETE" });
     router.push("/teacher/rooms");
+  };
+
+  const handleTogglePause = async (attempt) => {
+    const action = attempt.is_paused ? "resume" : "pause";
+    try {
+      const res = await fetch(`/api/teacher/attempts/${attempt.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Gagal mengubah status jeda");
+      fetchDetail(true);
+    } catch (err) {
+      alert(err.message || "Gagal mengubah status jeda siswa");
+    }
+  };
+
+  const getElapsedMinutesLabel = (att) => {
+    if (!att?.started_at) return "-";
+    const endMs = att.completed_at
+      ? new Date(att.completed_at).getTime()
+      : Date.now();
+    const currentPauseMs =
+      !att.completed_at && att.is_paused && att.paused_at
+        ? Math.max(0, Date.now() - new Date(att.paused_at).getTime())
+        : 0;
+    const effectiveMs = Math.max(
+      0,
+      endMs -
+        new Date(att.started_at).getTime() -
+        Number(att.total_paused_ms || 0) -
+        currentPauseMs
+    );
+    const totalMinutes = Math.floor(effectiveMs / 60000);
+    return `${totalMinutes} mnt`;
   };
 
   const handleDeleteAttempt = async (attempt) => {
@@ -413,6 +451,8 @@ export default function RoomDetailPage({ params }) {
                             ? "Selesai"
                             : att.status === "expired"
                             ? "Kedaluwarsa"
+                            : att.is_paused
+                            ? "Dijeda"
                             : "Sedang Mengerjakan"}
                         </span>
                       </td>
@@ -425,19 +465,46 @@ export default function RoomDetailPage({ params }) {
                         </span>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px]">
-                        {new Date(att.started_at).toLocaleTimeString("id-ID", {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                        {att.completed_at
-                          ? ` - ${new Date(att.completed_at).toLocaleTimeString("id-ID", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}`
-                          : " (Aktif)"}
+                        <div>
+                          {new Date(att.started_at).toLocaleTimeString("id-ID", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                          {att.completed_at
+                            ? ` - ${new Date(att.completed_at).toLocaleTimeString("id-ID", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}`
+                            : att.is_paused
+                            ? " (Dijeda)"
+                            : " (Aktif)"}
+                        </div>
+                        <div className="text-[10px] text-[var(--text-2)]">
+                          Durasi: {getElapsedMinutesLabel(att)}
+                        </div>
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          {att.status === "in_progress" && (
+                            <button
+                              type="button"
+                              onClick={() => handleTogglePause(att)}
+                              className="btn-secondary inline-flex items-center gap-1 px-2.5 text-xs cursor-pointer"
+                              title={att.is_paused ? "Lanjutkan pengerjaan siswa" : "Jeda pengerjaan siswa"}
+                            >
+                              {att.is_paused ? (
+                                <>
+                                  <Play className="w-3.5 h-3.5 text-[var(--success)]" />
+                                  <span>Lanjut</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Pause className="w-3.5 h-3.5 text-[var(--warning)]" />
+                                  <span>Jeda</span>
+                                </>
+                              )}
+                            </button>
+                          )}
                           <Link
                             href={`/teacher/attempts/${att.id}`}
                             className="btn-secondary inline-flex items-center gap-1 px-3 text-xs"
