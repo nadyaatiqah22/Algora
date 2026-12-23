@@ -31,6 +31,7 @@ export async function POST(req) {
       points: Number(data.points) || 10,
       options: data.options || null,
       answer_key: data.answer_key || {},
+      images: Array.isArray(data.images) ? data.images.slice(0, 3) : [],
       is_active: data.is_active !== false,
       created_at: new Date().toISOString(),
     };
