@@ -31,6 +31,7 @@ export default function CreateRoomPage() {
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [showPoolWarningModal, setShowPoolWarningModal] = useState(false);
 
   useEffect(() => {
     async function loadQuestions() {
@@ -78,9 +79,7 @@ export default function CreateRoomPage() {
 
     const minRequired = Number(questionCount) || 1;
     if (selectedPool.length < minRequired) {
-      setError(
-        `Pool soal yang dipilih (${selectedPool.length}) kurang dari target soal per siswa (${minRequired}). Harap pilih minimal ${minRequired} butir soal.`
-      );
+      setShowPoolWarningModal(true);
       return;
     }
 
@@ -248,24 +247,6 @@ export default function CreateRoomPage() {
               </div>
             </div>
 
-            {selectedPool.length < (Number(questionCount) || 1) && (
-              <div
-                className="p-3.5 rounded-[12px] border text-xs font-semibold flex items-center justify-between gap-3"
-                style={{
-                  backgroundColor: "var(--warning-bg)",
-                  color: "var(--warning)",
-                  borderColor: "var(--warning-border)",
-                }}
-                role="status"
-              >
-                <span>
-                  Perhatian: Anda baru memilih <strong>{selectedPool.length}</strong> soal dari target{" "}
-                  <strong>{Number(questionCount) || 1}</strong> soal yang ditentukan. Pilih minimal{" "}
-                  <strong>{(Number(questionCount) || 1) - selectedPool.length}</strong> soal lagi agar sesuai.
-                </span>
-              </div>
-            )}
-
             {loadingQuestions ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-2" aria-busy="true">
                 {[1, 2, 3, 4].map((n) => (
@@ -421,6 +402,36 @@ export default function CreateRoomPage() {
           </div>
         </form>
       </main>
+
+      {showPoolWarningModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Peringatan Jumlah Soal"
+        >
+          <div className="glass max-w-md w-full p-6 text-center space-y-4 modal-enter">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[var(--warning-bg)] border border-[var(--warning-border)] flex items-center justify-center text-[var(--warning)] font-bold text-xl">
+              ⚠
+            </div>
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">
+              Jumlah Soal Belum Sesuai
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+              Anda baru memilih <strong>{selectedPool.length}</strong> soal dari target{" "}
+              <strong>{Number(questionCount) || 1}</strong> soal yang ditentukan. Harap pilih minimal{" "}
+              <strong>{(Number(questionCount) || 1) - selectedPool.length}</strong> soal lagi agar sesuai.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowPoolWarningModal(false)}
+              className="btn-primary w-full py-2.5 text-xs font-bold cursor-pointer"
+            >
+              Oke, Mengerti
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
