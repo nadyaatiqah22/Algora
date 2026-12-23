@@ -38,6 +38,7 @@ export default function TeacherQuestionsPage() {
   const [optB, setOptB] = useState("");
   const [optC, setOptC] = useState("");
   const [optD, setOptD] = useState("");
+  const [optE, setOptE] = useState("");
   const [correctKey, setCorrectKey] = useState("A");
 
   // Short Answer
@@ -106,12 +107,24 @@ export default function TeacherQuestionsPage() {
       let answer_key = {};
 
       if (type === "mcq") {
-        options = [
-          { key: "A", text: optA },
-          { key: "B", text: optB },
-          { key: "C", text: optC },
-          { key: "D", text: optD },
-        ].filter((opt) => opt.text.trim() !== "");
+        const rawOptions = [
+          { key: "A", text: optA.trim() },
+          { key: "B", text: optB.trim() },
+          { key: "C", text: optC.trim() },
+          { key: "D", text: optD.trim() },
+          { key: "E", text: optE.trim() },
+        ];
+        if (rawOptions.some((opt) => opt.text === "")) {
+          alert("Semua opsi pilihan ganda (A, B, C, D, dan E) wajib diisi.");
+          setSubmitting(false);
+          return;
+        }
+        if (!["A", "B", "C", "D", "E"].includes(correctKey)) {
+          alert("Kunci jawaban benar harus dipilih dari A sampai E.");
+          setSubmitting(false);
+          return;
+        }
+        options = rawOptions;
         answer_key = { correct: correctKey };
       } else if (type === "short_answer") {
         options = null;
@@ -163,6 +176,7 @@ export default function TeacherQuestionsPage() {
         setOptB("");
         setOptC("");
         setOptD("");
+        setOptE("");
         setAcceptedWords("");
         fetchQuestions();
       } else {
@@ -493,11 +507,12 @@ export default function TeacherQuestionsPage() {
                     <p className="font-bold text-[var(--text)]">Opsi Pilihan Ganda &amp; Kunci Benar:</p>
                     <input type="text" placeholder="Pilihan A" value={optA} onChange={(e) => setOptA(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" required />
                     <input type="text" placeholder="Pilihan B" value={optB} onChange={(e) => setOptB(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" required />
-                    <input type="text" placeholder="Pilihan C" value={optC} onChange={(e) => setOptC(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" />
-                    <input type="text" placeholder="Pilihan D" value={optD} onChange={(e) => setOptD(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" />
-                    <div className="flex items-center gap-2 pt-1">
+                    <input type="text" placeholder="Pilihan C" value={optC} onChange={(e) => setOptC(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" required />
+                    <input type="text" placeholder="Pilihan D" value={optD} onChange={(e) => setOptD(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" required />
+                    <input type="text" placeholder="Pilihan E" value={optE} onChange={(e) => setOptE(e.target.value)} className="input-warm w-full px-3 py-2 text-xs" required />
+                    <div className="flex items-center gap-2 pt-1 flex-wrap">
                       <span className="font-bold text-[var(--text)]">Kunci Benar:</span>
-                      {["A", "B", "C", "D"].map((k) => (
+                      {["A", "B", "C", "D", "E"].map((k) => (
                         <button
                           key={k}
                           type="button"
