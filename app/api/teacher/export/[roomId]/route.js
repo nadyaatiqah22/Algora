@@ -91,7 +91,7 @@ export async function GET(req, { params }) {
       ].join(",");
     });
 
-    const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(","), ...rows].join("\r\n");
+    const csvContent = "\uFEFFsep=,\r\n" + [headers.map(escapeCsv).join(","), ...rows].join("\r\n");
 
     return new NextResponse(csvContent, {
       headers: {
