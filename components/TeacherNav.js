@@ -73,7 +73,7 @@ export default function TeacherNav() {
                   href={item.href}
                   className={`flex items-center justify-between px-3.5 min-h-[44px] rounded-[10px] text-xs font-bold transition ${
                     isActive
-                      ? "bg-[var(--red)] text-white"
+                      ? "bg-[var(--red)] text-[var(--btn-primary-text)]"
                       : "text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--red-tint)]"
                   }`}
                 >
@@ -186,7 +186,7 @@ export default function TeacherNav() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between px-3.5 min-h-[44px] rounded-[10px] text-xs font-bold transition ${
                       isActive
-                        ? "bg-[var(--red)] text-white"
+                        ? "bg-[var(--red)] text-[var(--btn-primary-text)]"
                         : "text-[var(--text)] hover:bg-[var(--red-tint)]"
                     }`}
                   >

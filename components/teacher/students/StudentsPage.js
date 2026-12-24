@@ -314,13 +314,13 @@ export default function TeacherStudentsPage() {
                           </div>
                         </div>
                       </td>
-                      <td className="py-4 px-4">
-                        <span className="px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--text)] font-bold text-xs border border-[var(--surface-border)]">
+                      <td className="py-4 px-4 whitespace-nowrap">
+                        <span className="inline-block whitespace-nowrap px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--text)] font-bold text-xs border border-[var(--surface-border)]">
                           {s.class_name}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-center">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--red-tint)] text-[var(--red-text)] font-mono font-bold text-xs">
+                      <td className="py-4 px-4 text-center whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full bg-[var(--red-tint)] text-[var(--red-text)] font-mono font-bold text-xs">
                           <DoorOpen className="w-3.5 h-3.5" />
                           <span>{s.attempts?.length || 0} Room</span>
                         </span>

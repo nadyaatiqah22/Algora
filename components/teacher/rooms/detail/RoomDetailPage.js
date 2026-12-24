@@ -423,10 +423,10 @@ export default function RoomDetailPage({ params }) {
                       <td className="py-3.5 px-4 font-bold text-[var(--text)]">
                         {att.student_name}
                       </td>
-                      <td className="py-3.5 px-4">{att.class_name || "-"}</td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4 whitespace-nowrap">{att.class_name || "-"}</td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <span
-                          className="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
+                          className="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
                           style={
                             att.status === "completed"
                               ? {
