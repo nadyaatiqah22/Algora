@@ -51,93 +51,55 @@ export async function GET(req, { params }) {
       return status || "-";
     };
 
-    const escapeXml = (val) =>
-      String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
-
-    const columns = [
-      { label: "No", width: 38 },
-      { label: "Nama Siswa", width: 140 },
-      { label: "Kelas", width: 75 },
-      { label: "Nomor Absen", width: 80 },
-      { label: "Status", width: 115 },
-      { label: "Nilai Akhir", width: 70 },
-      { label: "Perilaku Hint", width: 100 },
-      { label: "Total Hint", width: 70 },
-      { label: "Dekomposisi (%)", width: 95 },
-      { label: "Pengenalan Pola (%)", width: 110 },
-      { label: "Abstraksi (%)", width: 85 },
-      { label: "Berpikir Algoritmik (%)", width: 120 },
-      { label: "Waktu Mulai", width: 115 },
-      { label: "Waktu Selesai", width: 115 },
-      { label: "Durasi Pengerjaan (Menit)", width: 115 },
+    const headers = [
+      "No",
+      "Nama Siswa",
+      "Kelas",
+      "Absen",
+      "Status",
+      "Nilai",
+      "Perilaku Hint",
+      "Hint",
+      "Dekomposisi (%)",
+      "Pola (%)",
+      "Abstraksi (%)",
+      "Algoritmik (%)",
+      "Mulai",
+      "Selesai",
+      "Durasi (Mnt)",
     ];
 
-    const cell = (val, type = "String", styleId = "Data") =>
-      `<Cell ss:StyleID="${styleId}"><Data ss:Type="${type}">${escapeXml(val)}</Data></Cell>`;
+    const rows = finishedAttempts.map((att, idx) => {
+      const aspects = att.aspect_scores || {};
+      return [
+        idx + 1,
+        escapeCsv(att.student_name || "-"),
+        escapeCsv(att.class_name || "-"),
+        escapeCsv(att.student_absent || "-"),
+        escapeCsv(statusLabel(att.status)),
+        Number(att.total_score ?? 0),
+        escapeCsv(att.hint_behavior || "Mandiri"),
+        Number(att.total_hints_used ?? 0),
+        Number(aspects.decomposition?.percentage ?? 0),
+        Number(aspects.pattern_recognition?.percentage ?? 0),
+        Number(aspects.abstraction?.percentage ?? 0),
+        Number(aspects.algorithmic?.percentage ?? 0),
+        escapeCsv(formatTime(att.started_at)),
+        escapeCsv(formatTime(att.completed_at)),
+        getDurationMinutes(att),
+      ].join(",");
+    });
 
-    const headerRow = `<Row ss:AutoFitHeight="1">${columns
-      .map((c) => cell(c.label, "String", "Header"))
-      .join("")}</Row>`;
-
-    const dataRows = finishedAttempts
-      .map((att, idx) => {
-        const aspects = att.aspect_scores || {};
-        return `<Row ss:AutoFitHeight="1">${[
-          cell(idx + 1, "Number"),
-          cell(att.student_name || "-"),
-          cell(att.class_name || "-"),
-          cell(att.student_absent || "-"),
-          cell(statusLabel(att.status)),
-          cell(Number(att.total_score ?? 0), "Number"),
-          cell(att.hint_behavior || "Mandiri"),
-          cell(Number(att.total_hints_used ?? 0), "Number"),
-          cell(Number(aspects.decomposition?.percentage ?? 0), "Number"),
-          cell(Number(aspects.pattern_recognition?.percentage ?? 0), "Number"),
-          cell(Number(aspects.abstraction?.percentage ?? 0), "Number"),
-          cell(Number(aspects.algorithmic?.percentage ?? 0), "Number"),
-          cell(formatTime(att.started_at)),
-          cell(formatTime(att.completed_at)),
-          cell(getDurationMinutes(att), "Number"),
-        ].join("")}</Row>`;
-      })
-      .join("");
-
-    const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
- <Styles>
-  <Style ss:ID="Header">
-   <Font ss:Bold="1"/>
-   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-   <Interior ss:Color="#F3E3E0" ss:Pattern="Solid"/>
-  </Style>
-  <Style ss:ID="Data">
-   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-  </Style>
- </Styles>
- <Worksheet ss:Name="Rekap Nilai">
-  <Table>
-   ${columns.map((c) => `<Column ss:Width="${c.width}"/>`).join("\n   ")}
-   ${headerRow}
-   ${dataRows}
-  </Table>
- </Worksheet>
-</Workbook>`;
+    const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(","), ...rows].join("\r\n");
 
     const safeRoomTitle = String(room.title || room.code || "Room")
       .trim()
       .replace(/[\\/:*?"<>|]+/g, "_");
 
-    return new NextResponse(xmlContent, {
+    return new NextResponse(csvContent, {
       headers: {
-        "Content-Type": "application/vnd.ms-excel; charset=utf-8",
-        "Content-Disposition": `attachment; filename="RekapNilai_${safeRoomTitle}.xls"`,
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="RekapNilai_${safeRoomTitle}.csv"`,
       },
     });
   } catch (err) {

@@ -4,6 +4,8 @@
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ref, onValue } from "firebase/database";
+import { rtdb } from "@/lib/firebase";
 import {
   ArrowLeft,
   Copy,
@@ -49,9 +51,21 @@ export default function RoomDetailPage({ params }) {
 
   useEffect(() => {
     fetchDetail();
+    if (rtdb) {
+      let isFirst = true;
+      const roomRef = ref(rtdb, `rooms/${roomId}`);
+      const unsub = onValue(roomRef, () => {
+        if (isFirst) {
+          isFirst = false;
+          return;
+        }
+        fetchDetail();
+      });
+      return () => unsub();
+    }
     const interval = setInterval(() => {
       fetchDetail();
-    }, 3000);
+    }, 15000);
     return () => clearInterval(interval);
   }, [roomId]);
 

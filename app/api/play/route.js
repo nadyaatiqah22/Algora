@@ -1,6 +1,6 @@
 // app/api/play/route.js
 import { NextResponse } from "next/server";
-import { dbService } from "@/lib/firebase-admin";
+import { dbService, syncRealtimeState } from "@/lib/firebase-admin";
 import {
   checkAnswer,
   calculateQuestionScore,
@@ -230,6 +230,12 @@ export async function POST(req) {
         updatePayload.pause_reason = "tab_leave_limit";
       }
       await dbService.updateDoc("attempts", attemptId, updatePayload);
+      await syncRealtimeState(`attempts/${attemptId}`, {
+        is_paused: shouldAutoPause,
+        pause_reason: shouldAutoPause ? "tab_leave_limit" : null,
+        tab_leave_count: nextCount,
+      });
+      await syncRealtimeState(`rooms/${attempt.room_id}`, { live_tick: Date.now() });
       return NextResponse.json({
         tabLeaveCount: nextCount,
         isPaused: shouldAutoPause,

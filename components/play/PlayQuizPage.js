@@ -3,6 +3,8 @@
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
+import { ref, onValue } from "firebase/database";
+import { rtdb } from "@/lib/firebase";
 import logoImg from "@/app/logo1.png";
 import {
   Clock,
@@ -132,6 +134,26 @@ export default function PlayQuizPage({ params }) {
   useEffect(() => {
     fetchStatus();
 
+    if (rtdb) {
+      let isFirstAttempt = true;
+      const attemptRef = ref(rtdb, `attempts/${attemptId}`);
+      const unsubAttempt = onValue(attemptRef, (snap) => {
+        if (isFirstAttempt) {
+          isFirstAttempt = false;
+          return;
+        }
+        const val = snap.val();
+        if (val) {
+          setIsPaused(Boolean(val.is_paused));
+          setPauseReason(val.pause_reason || null);
+          if (!val.is_paused) {
+            fetchStatus();
+          }
+        }
+      });
+      return () => unsubAttempt();
+    }
+
     const roomPoll = setInterval(() => {
       fetch(`/api/play?attemptId=${attemptId}`, { cache: "no-store" })
         .then((res) => res.json())
@@ -151,10 +173,27 @@ export default function PlayQuizPage({ params }) {
           }
         })
         .catch(() => { });
-    }, 3000);
+    }, 15000);
 
     return () => clearInterval(roomPoll);
   }, [attemptId]);
+
+  useEffect(() => {
+    if (!rtdb || !attempt?.room_id) return;
+    let isFirstRoom = true;
+    const roomRef = ref(rtdb, `rooms/${attempt.room_id}`);
+    const unsubRoom = onValue(roomRef, (snap) => {
+      if (isFirstRoom) {
+        isFirstRoom = false;
+        return;
+      }
+      const val = snap.val();
+      if (val && val.status && val.status !== "open") {
+        fetchStatus();
+      }
+    });
+    return () => unsubRoom();
+  }, [attempt?.room_id]);
 
   // Deteksi siswa keluar halaman / pindah tab saat mengerjakan
   useEffect(() => {

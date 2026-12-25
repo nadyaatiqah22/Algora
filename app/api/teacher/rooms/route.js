@@ -1,6 +1,6 @@
 // app/api/teacher/rooms/route.js
 import { NextResponse } from "next/server";
-import { dbService } from "@/lib/firebase-admin";
+import { dbService, syncRealtimeState } from "@/lib/firebase-admin";
 
 export async function GET() {
   const rooms = await dbService.getCollection("rooms");
@@ -56,6 +56,7 @@ export async function PATCH(req) {
     const { id, status } = await req.json();
     if (!id) return NextResponse.json({ error: "ID required" }, { status: 400 });
     await dbService.updateDoc("rooms", id, { status });
+    await syncRealtimeState(`rooms/${id}`, { status, live_tick: Date.now() });
     return NextResponse.json({ success: true });
   } catch (err) {
     return NextResponse.json({ error: "Gagal mengubah status room" }, { status: 500 });

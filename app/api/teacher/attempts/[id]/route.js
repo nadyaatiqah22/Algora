@@ -1,6 +1,6 @@
 // app/api/teacher/attempts/[id]/route.js
 import { NextResponse } from "next/server";
-import { dbService } from "@/lib/firebase-admin";
+import { dbService, syncRealtimeState } from "@/lib/firebase-admin";
 import { analyzeStudentPattern } from "@/lib/adaptive";
 
 export async function GET(req, { params }) {
@@ -57,6 +57,8 @@ export async function PATCH(req, { params }) {
           paused_at: new Date(now).toISOString(),
         });
       }
+      await syncRealtimeState(`attempts/${id}`, { is_paused: true, pause_reason: "teacher" });
+      await syncRealtimeState(`rooms/${attempt.room_id}`, { live_tick: now });
       return NextResponse.json({ success: true, is_paused: true });
     }
 
@@ -71,6 +73,8 @@ export async function PATCH(req, { params }) {
         pause_reason: null,
         total_paused_ms: totalPausedMs,
       });
+      await syncRealtimeState(`attempts/${id}`, { is_paused: false, pause_reason: null });
+      await syncRealtimeState(`rooms/${attempt.room_id}`, { live_tick: now });
       return NextResponse.json({ success: true, is_paused: false, total_paused_ms: totalPausedMs });
     }
 
