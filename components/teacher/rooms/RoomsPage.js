@@ -135,14 +135,14 @@ export default function TeacherRoomsConfigPage() {
                                   borderColor: "var(--warning-border)",
                                 }
                               : {
-                                  backgroundColor: "var(--surface-subtle)",
-                                  color: "var(--text-2)",
-                                  borderColor: "var(--surface-border)",
+                                  backgroundColor: "var(--danger-bg)",
+                                  color: "var(--danger)",
+                                  borderColor: "var(--danger-border)",
                                 }
                           }
                         >
                           <Power className="w-3 h-3" />
-                          <span>{isOpen ? "Open" : isDraft ? "Draft" : "Closed"}</span>
+                          <span>{isOpen ? "Dibuka" : isDraft ? "Draft" : "Ditutup"}</span>
                         </button>
                         <button
                           type="button"

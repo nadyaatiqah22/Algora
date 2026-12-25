@@ -28,6 +28,7 @@ export default function RoomDetailPage({ params }) {
   const [copied, setCopied] = useState(false);
   const [lastUpdate, setLastUpdate] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [togglingStatus, setTogglingStatus] = useState(false);
 
   const fetchDetail = async (manual = false) => {
     if (manual) setIsRefreshing(true);
@@ -62,14 +63,20 @@ export default function RoomDetailPage({ params }) {
   };
 
   const toggleStatus = async () => {
-    const current = data?.room?.status || "open";
-    const nextStatus = current === "open" ? "closed" : "open";
-    await fetch("/api/teacher/rooms", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: roomId, status: nextStatus }),
-    });
-    fetchDetail(true);
+    if (togglingStatus) return;
+    setTogglingStatus(true);
+    try {
+      const current = data?.room?.status || "open";
+      const nextStatus = current === "open" ? "closed" : "open";
+      await fetch("/api/teacher/rooms", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: roomId, status: nextStatus }),
+      });
+      await fetchDetail(true);
+    } finally {
+      setTogglingStatus(false);
+    }
   };
 
   const handleDelete = async () => {
@@ -201,9 +208,9 @@ export default function RoomDetailPage({ params }) {
                           borderColor: "var(--warning-border)",
                         }
                       : {
-                          backgroundColor: "var(--surface-subtle)",
-                          color: "var(--text-2)",
-                          borderColor: "var(--surface-border)",
+                          backgroundColor: "var(--danger-bg)",
+                          color: "var(--danger)",
+                          borderColor: "var(--danger-border)",
                         }
                   }
                 >
@@ -239,7 +246,19 @@ export default function RoomDetailPage({ params }) {
             <button
               type="button"
               onClick={toggleStatus}
-              className="btn-primary inline-flex items-center gap-1.5 px-4 text-xs sm:text-sm cursor-pointer"
+              disabled={togglingStatus}
+              className="btn-primary inline-flex items-center gap-1.5 px-4 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              style={
+                room.status === "open"
+                  ? {
+                      backgroundColor: "#B4161B",
+                      color: "#FFFFFF",
+                    }
+                  : {
+                      backgroundColor: "#146C37",
+                      color: "#FFFFFF",
+                    }
+              }
             >
               <Power className="w-4 h-4" />
               <span>{room.status === "open" ? "Tutup Room" : "Buka Room"}</span>

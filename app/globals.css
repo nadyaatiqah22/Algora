@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 /* ============================================================================
@@ -6,8 +7,8 @@
 ============================================================================ */
 :root,
 [data-theme="light"] {
-  --font-heading: 'Poppins';
-  --font-body: 'Poppins';
+  --font-heading: 'Gilda Display';
+  --font-body: 'Urbanist';
   --font-mono: 'JetBrains Mono';
 
   --bg: #E8EDF8;
@@ -142,10 +143,14 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  input, textarea, select, button {
+    font-family: inherit;
+  }
+
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
     color: var(--text);
   }
 
@@ -180,7 +185,13 @@
 
 [data-theme="dark"] .glass,
 [data-theme="dark"] .surface-solid {
-  background: #131E46;
+  background: #1F2433;
+}
+
+/* Hilangkan efek glow pada card pop-up / modal di tema terang & gelap */
+[role="dialog"] .glass,
+[role="dialog"] .surface-solid {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 .glass--accent {

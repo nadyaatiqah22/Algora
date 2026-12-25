@@ -326,7 +326,7 @@ export default function TeacherQuestionsPage() {
                 onClick={() => setAspectFilter(tab.id)}
                 className={`px-3 min-h-[38px] rounded-[10px] text-xs font-bold transition cursor-pointer ${
                   aspectFilter === tab.id
-                    ? "bg-[var(--red)] text-white"
+                    ? "bg-[var(--red)] text-[var(--btn-primary-text)]"
                     : "bg-[var(--surface-solid)] text-[var(--text-2)] hover:text-[var(--text)] border border-[var(--surface-border)]"
                 }`}
               >
@@ -638,7 +638,7 @@ export default function TeacherQuestionsPage() {
                           onClick={() => setCorrectKey(k)}
                           className={`min-w-[44px] min-h-[44px] rounded-[10px] font-mono font-bold transition cursor-pointer ${
                             correctKey === k
-                              ? "bg-[var(--red)] text-white"
+                              ? "bg-[var(--red)] text-[var(--btn-primary-text)]"
                               : "bg-[var(--surface-solid)] text-[var(--text)] border border-[var(--surface-border)]"
                           }`}
                         >
@@ -673,7 +673,7 @@ export default function TeacherQuestionsPage() {
                     <div className="space-y-2">
                       {orderSteps.map((stepText, idx) => (
                         <div key={idx} className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-[10px] bg-[var(--red)] text-white font-mono font-bold flex items-center justify-center text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-[10px] bg-[var(--red)] text-[var(--btn-primary-text)] font-mono font-bold flex items-center justify-center text-xs shrink-0">
                             {idx + 1}
                           </span>
                           <input
@@ -899,7 +899,7 @@ export default function TeacherQuestionsPage() {
                           key={step.key}
                           className="surface-solid flex items-center gap-3 p-3 text-xs sm:text-sm text-[var(--text)]"
                         >
-                          <span className="w-6 h-6 rounded-[10px] bg-[var(--red)] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-[10px] bg-[var(--red)] text-[var(--btn-primary-text)] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
                           <span className="font-medium">{step.text}</span>
