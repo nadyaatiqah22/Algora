@@ -387,8 +387,7 @@ export default function TeacherDashboardPage() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
-                    style={{ backgroundColor: "var(--success)", color: "#0A1640" }}
+                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--success)] text-white [[data-theme=dark]_&]:text-[#0A1640]"
                   >
                     Kategori Mahir
                   </span>
