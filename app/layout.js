@@ -1,5 +1,6 @@
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import PullToRefresh from "@/components/PullToRefresh";
 
 export const metadata = {
   title: "ALGORA | Asesmen Berpikir Komputasional Adaptif",
@@ -37,7 +38,10 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="min-h-screen algora-ambient-bg flex flex-col justify-between antialiased"
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PullToRefresh />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
