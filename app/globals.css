@@ -66,11 +66,11 @@
   --blob-b: transparent;
   --skeleton-highlight: rgba(255, 255, 255, 0.5);
   --focus-ring: #2F7BFF;
-  --hint-1-bg: #e5c185;
-  --hint-2-bg: #f0daa5;
-  --hint-3-bg: #fbf2c4;
-  --hint-4-bg: #dae0b8;
-  --hint-5-bg: #b8cdab;
+  --hint-1-bg: #7a8ca9;
+  --hint-2-bg: #93a2ba;
+  --hint-3-bg: #adb9cb;
+  --hint-4-bg: #c8d0dc;
+  --hint-5-bg: #e3e7ee;
   --hint-text: #0A1640;
   color-scheme: light;
 }
@@ -131,11 +131,11 @@
   --blob-b: transparent;
   --skeleton-highlight: rgba(255, 255, 255, 0.08);
   --focus-ring: #2F7BFF;
-  --hint-1-bg: #c7522a;
-  --hint-2-bg: #cb6036;
-  --hint-3-bg: #cf6e41;
-  --hint-4-bg: #d68a58;
-  --hint-5-bg: #dea66f;
+  --hint-1-bg: #062456;
+  --hint-2-bg: #1d3867;
+  --hint-3-bg: #334d77;
+  --hint-4-bg: #4a6188;
+  --hint-5-bg: #627799;
   --hint-text: #FFFFFF;
   color-scheme: dark;
 }
