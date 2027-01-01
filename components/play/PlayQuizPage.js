@@ -692,21 +692,43 @@ export default function PlayQuizPage({ params }) {
 
           {hints.length > 0 && (
             <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
-              {hints.map((h) => (
-                <div key={h.step} className="surface-solid p-3.5 space-y-1 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[var(--red-text)]">
-                      Tahap {h.step}: {stageLabels[h.name] || h.name}
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--red-tint)] text-[var(--red-text)]">
-                      {h.source === "ai" ? "Gemini AI" : "Aturan Sistem"}
-                    </span>
+              {hints.map((h) => {
+                const stageColors = {
+                  1: { bg: "#0B47C2", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
+                  2: { bg: "#0F766E", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
+                  3: { bg: "#4338CA", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
+                  4: { bg: "#FFC800", text: "#0A1640", badgeBg: "rgba(10,22,64,0.14)" },
+                  5: { bg: "#146C37", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
+                };
+                const style = stageColors[h.step] || stageColors[1];
+
+                return (
+                  <div
+                    key={h.step}
+                    className="p-3.5 rounded-[12px] space-y-1.5 text-xs border"
+                    style={{
+                      backgroundColor: style.bg,
+                      borderColor: style.bg,
+                      color: style.text,
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold" style={{ color: style.text }}>
+                        Tahap {h.step}: {stageLabels[h.name] || h.name}
+                      </span>
+                      <span
+                        className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+                        style={{ backgroundColor: style.badgeBg, color: style.text }}
+                      >
+                        {h.source === "ai" ? "Gemini AI" : "Aturan Sistem"}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-[1.6]" style={{ color: style.text }}>
+                      {h.content}
+                    </p>
                   </div>
-                  <p className="text-[var(--text)] text-xs sm:text-sm leading-[1.6]">
-                    {h.content}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
 
