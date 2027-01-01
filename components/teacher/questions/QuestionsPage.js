@@ -308,7 +308,28 @@ export default function TeacherQuestionsPage() {
           <button
             type="button"
             suppressHydrationWarning
-            onClick={() => setShowModal(true)}
+            onClick={() => {
+              setTitle("");
+              setBody("");
+              setOptA("");
+              setOptB("");
+              setOptC("");
+              setOptD("");
+              setOptE("");
+              setCorrectKey("A");
+              setAcceptedWords("");
+              setOrderSteps([
+                "Tahap langkah awal 1",
+                "Tahap langkah berikutnya 2",
+                "Tahap langkah berikutnya 3",
+                "Tahap langkah penyelesaian 4",
+              ]);
+              setAspect("decomposition");
+              setType("mcq");
+              setPoints(10);
+              setImages([]);
+              setShowModal(true);
+            }}
             className="btn-primary inline-flex items-center justify-center gap-2 px-4 text-xs sm:text-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
