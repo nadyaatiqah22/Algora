@@ -510,12 +510,17 @@ export default function PlayQuizPage({ params }) {
           {retryFeedback && (
             <div
               role="status"
-              className="p-4 rounded-[10px] bg-[var(--red-tint)] border border-[var(--glass-accent-border)] text-[var(--red-text)] text-sm flex items-start gap-2.5"
+              className="p-4 rounded-[10px] border text-sm flex items-start gap-2.5"
+              style={{
+                backgroundColor: "#B4161B",
+                borderColor: "#B4161B",
+                color: "#FFFFFF",
+              }}
             >
-              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-white" />
               <div className="space-y-0.5">
-                <p className="font-bold">Kurang tepat — Kesempatan Pengerjaan Kembali</p>
-                <p className="text-[var(--text)] text-xs sm:text-sm leading-[1.6]">
+                <p className="font-bold text-white">Kurang tepat — Kesempatan Pengerjaan Kembali</p>
+                <p className="text-white/95 text-xs sm:text-sm leading-[1.6]">
                   {retryFeedback}
                 </p>
               </div>
