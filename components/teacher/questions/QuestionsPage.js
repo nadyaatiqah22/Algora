@@ -179,7 +179,17 @@ export default function TeacherQuestionsPage() {
         setOptC("");
         setOptD("");
         setOptE("");
+        setCorrectKey("A");
         setAcceptedWords("");
+        setOrderSteps([
+          "Tahap langkah awal 1",
+          "Tahap langkah berikutnya 2",
+          "Tahap langkah berikutnya 3",
+          "Tahap langkah penyelesaian 4",
+        ]);
+        setAspect("decomposition");
+        setType("mcq");
+        setPoints(10);
         setImages([]);
         fetchQuestions();
       } else {
