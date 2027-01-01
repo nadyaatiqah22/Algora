@@ -438,9 +438,9 @@ export default function AttemptDetailPage({ params }) {
                                 borderColor: "var(--success-border)",
                               }
                             : {
-                                backgroundColor: "var(--red-tint)",
-                                color: "var(--red-text)",
-                                borderColor: "var(--glass-accent-border)",
+                                backgroundColor: "var(--danger-bg)",
+                                color: "var(--danger)",
+                                borderColor: "var(--danger-border)",
                               }
                         }
                       >

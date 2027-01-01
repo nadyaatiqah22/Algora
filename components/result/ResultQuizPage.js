@@ -351,9 +351,9 @@ export default function ResultQuizPage({ params }) {
                                 border: "1px solid var(--warning-border)",
                               }
                             : {
-                                backgroundColor: "var(--red-tint)",
-                                color: "var(--red-text)",
-                                border: "1px solid var(--glass-accent-border)",
+                                backgroundColor: "var(--danger-bg)",
+                                color: "var(--danger)",
+                                border: "1px solid var(--danger-border)",
                               }
                         }
                       >
