@@ -46,12 +46,7 @@ export default function TeacherQuestionsPage() {
   const [images, setImages] = useState([]);
 
   // Ordering
-  const [orderSteps, setOrderSteps] = useState([
-    "Tahap langkah awal 1",
-    "Tahap langkah berikutnya 2",
-    "Tahap langkah berikutnya 3",
-    "Tahap langkah penyelesaian 4",
-  ]);
+  const [orderSteps, setOrderSteps] = useState(["", "", "", ""]);
 
   const [submitting, setSubmitting] = useState(false);
 
@@ -181,12 +176,7 @@ export default function TeacherQuestionsPage() {
         setOptE("");
         setCorrectKey("A");
         setAcceptedWords("");
-        setOrderSteps([
-          "Tahap langkah awal 1",
-          "Tahap langkah berikutnya 2",
-          "Tahap langkah berikutnya 3",
-          "Tahap langkah penyelesaian 4",
-        ]);
+        setOrderSteps(["", "", "", ""]);
         setAspect("decomposition");
         setType("mcq");
         setImages([]);
@@ -317,12 +307,7 @@ export default function TeacherQuestionsPage() {
               setOptE("");
               setCorrectKey("A");
               setAcceptedWords("");
-              setOrderSteps([
-                "Tahap langkah awal 1",
-                "Tahap langkah berikutnya 2",
-                "Tahap langkah berikutnya 3",
-                "Tahap langkah penyelesaian 4",
-              ]);
+              setOrderSteps(["", "", "", ""]);
               setAspect("decomposition");
               setType("mcq");
                     setImages([]);
