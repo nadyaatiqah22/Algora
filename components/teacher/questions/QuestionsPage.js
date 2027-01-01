@@ -189,7 +189,6 @@ export default function TeacherQuestionsPage() {
         ]);
         setAspect("decomposition");
         setType("mcq");
-        setPoints(10);
         setImages([]);
         fetchQuestions();
       } else {
@@ -326,8 +325,7 @@ export default function TeacherQuestionsPage() {
               ]);
               setAspect("decomposition");
               setType("mcq");
-              setPoints(10);
-              setImages([]);
+                    setImages([]);
               setShowModal(true);
             }}
             className="btn-primary inline-flex items-center justify-center gap-2 px-4 text-xs sm:text-sm cursor-pointer"
