@@ -490,16 +490,16 @@ export default function PlayQuizPage({ params }) {
           <div className="surface-subtle p-4 sm:p-5 text-base sm:text-[17px] text-[var(--text)] leading-[1.7] whitespace-pre-line">
             {activeQ.body}
             {Array.isArray(activeQ.images) && activeQ.images.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+              <div className="grid grid-cols-1 gap-3 pt-3 w-full">
                 {activeQ.images.map((src, idx) => (
                   <div
                     key={idx}
-                    className="surface-subtle p-2 rounded-[12px] flex items-center justify-center overflow-hidden"
+                    className="surface-subtle p-2 rounded-[12px] flex items-center justify-center overflow-hidden w-full"
                   >
                     <img
                       src={src}
                       alt={`Gambar soal ${idx + 1}`}
-                      className="w-full max-h-64 object-contain rounded-[8px]"
+                      className="w-full h-auto object-contain rounded-[8px]"
                     />
                   </div>
                 ))}
