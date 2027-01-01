@@ -377,99 +377,117 @@ export default function TeacherDashboardPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div
-              className="p-4 sm:p-5 rounded-[14px] border flex flex-col justify-between"
+              className="p-4 sm:p-5 rounded-[12px] border flex flex-col justify-between"
               style={{
-                backgroundColor: "var(--success-bg)",
-                borderColor: "var(--success-border)",
+                backgroundColor: "#146C37",
+                borderColor: "#0F5229",
+                color: "#FFFFFF",
+                boxShadow: "var(--shadow-raised)",
               }}
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span
                     className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
-                    style={{ backgroundColor: "var(--gold)", color: "#2B1A1C" }}
+                    style={{ backgroundColor: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
                   >
                     Kategori Mahir
                   </span>
-                  <Award className="w-4 h-4 text-[var(--success)]" />
+                  <Award className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-display text-base font-bold text-[var(--text)]">
+                <h3 className="font-display text-base font-bold text-white">
                   Baik (Skor &ge; 80)
                 </h3>
-                <p className="text-xs text-[var(--text-2)] mt-1">
+                <p className="text-xs text-white/90 mt-1">
                   Menguasai pilar CT secara mandiri
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--success-border)] flex items-baseline justify-between">
+              <div className="mt-4 pt-3 border-t border-white/25 flex items-baseline justify-between">
                 <div>
-                  <span className="font-mono text-3xl font-bold text-[var(--success)]">
+                  <span className="font-mono text-3xl font-bold text-white">
                     {countBaik}
                   </span>
-                  <span className="text-xs text-[var(--text-2)] ml-1.5">Siswa</span>
+                  <span className="text-xs text-white/90 ml-1.5">Siswa</span>
                 </div>
-                <span className="font-mono text-xs font-bold text-[var(--text)] bg-[var(--surface-solid)] px-2.5 py-0.5 rounded-full border border-[var(--surface-border)]">
+                <span className="font-mono text-xs font-bold text-white bg-white/20 px-2.5 py-0.5 rounded-full">
                   {pctBaik}%
                 </span>
               </div>
             </div>
 
             <div
-              className="p-4 sm:p-5 rounded-[14px] border flex flex-col justify-between"
+              className="p-4 sm:p-5 rounded-[12px] border flex flex-col justify-between"
               style={{
-                backgroundColor: "var(--warning-bg)",
-                borderColor: "var(--warning-border)",
+                backgroundColor: "#FFC800",
+                borderColor: "#D9A800",
+                color: "#0A1640",
+                boxShadow: "var(--shadow-raised)",
               }}
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-solid)] text-[var(--warning)] text-[11px] font-bold border border-[var(--warning-border)]">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                    style={{ backgroundColor: "rgba(10,22,64,0.12)", color: "#0A1640" }}
+                  >
                     Kategori Berkembang
                   </span>
-                  <CheckCircle className="w-4 h-4 text-[var(--warning)]" />
+                  <CheckCircle className="w-4 h-4 text-[#0A1640]" />
                 </div>
-                <h3 className="font-display text-base font-bold text-[var(--text)]">
+                <h3 className="font-display text-base font-bold text-[#0A1640]">
                   Cukup (Skor 70–79)
                 </h3>
-                <p className="text-xs text-[var(--text-2)] mt-1">
+                <p className="text-xs text-[#0A1640]/85 mt-1">
                   Memahami konsep dasar dengan bantuan minimal
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--warning-border)] flex items-baseline justify-between">
+              <div className="mt-4 pt-3 border-t border-[#0A1640]/20 flex items-baseline justify-between">
                 <div>
-                  <span className="font-mono text-3xl font-bold text-[var(--warning)]">
+                  <span className="font-mono text-3xl font-bold text-[#0A1640]">
                     {countCukup}
                   </span>
-                  <span className="text-xs text-[var(--text-2)] ml-1.5">Siswa</span>
+                  <span className="text-xs text-[#0A1640]/85 ml-1.5">Siswa</span>
                 </div>
-                <span className="font-mono text-xs font-bold text-[var(--text)] bg-[var(--surface-solid)] px-2.5 py-0.5 rounded-full border border-[var(--surface-border)]">
+                <span className="font-mono text-xs font-bold text-[#0A1640] bg-[#0A1640]/12 px-2.5 py-0.5 rounded-full">
                   {pctCukup}%
                 </span>
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-[14px] bg-[var(--red-tint)] border border-[var(--glass-accent-border)] card-active-edge flex flex-col justify-between">
+            <div
+              className="p-4 sm:p-5 rounded-[12px] border flex flex-col justify-between"
+              style={{
+                backgroundColor: "#B4161B",
+                borderColor: "#8F1115",
+                color: "#FFFFFF",
+                boxShadow: "var(--shadow-raised)",
+              }}
+            >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-solid)] text-[var(--red-text)] text-[11px] font-bold border border-[var(--glass-accent-border)]">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                    style={{ backgroundColor: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
+                  >
                     Perlu Pendampingan
                   </span>
-                  <AlertTriangle className="w-4 h-4 text-[var(--red-text)]" />
+                  <AlertTriangle className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="font-display text-base font-bold text-[var(--text)]">
+                <h3 className="font-display text-base font-bold text-white">
                   Perlu Diperhatikan (&lt; 70)
                 </h3>
-                <p className="text-xs text-[var(--text-2)] mt-1">
+                <p className="text-xs text-white/90 mt-1">
                   Membutuhkan penguatan aspek &amp; bimbingan
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--glass-accent-border)] flex items-baseline justify-between">
+              <div className="mt-4 pt-3 border-t border-white/25 flex items-baseline justify-between">
                 <div>
-                  <span className="font-mono text-3xl font-bold text-[var(--red-text)]">
+                  <span className="font-mono text-3xl font-bold text-white">
                     {countPerlu}
                   </span>
-                  <span className="text-xs text-[var(--text-2)] ml-1.5">Siswa</span>
+                  <span className="text-xs text-white/90 ml-1.5">Siswa</span>
                 </div>
-                <span className="font-mono text-xs font-bold text-[var(--text)] bg-[var(--surface-solid)] px-2.5 py-0.5 rounded-full border border-[var(--surface-border)]">
+                <span className="font-mono text-xs font-bold text-white bg-white/20 px-2.5 py-0.5 rounded-full">
                   {pctPerlu}%
                 </span>
               </div>
