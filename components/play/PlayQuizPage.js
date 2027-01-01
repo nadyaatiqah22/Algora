@@ -796,16 +796,48 @@ export default function PlayQuizPage({ params }) {
           aria-modal="true"
           aria-label="Sesi Dijeda oleh Guru"
         >
-          <div className="glass max-w-md w-full p-6 text-center space-y-3">
-            <div className="w-12 h-12 mx-auto rounded-full bg-[var(--warning-bg)] border border-[var(--warning-border)] flex items-center justify-center text-[var(--warning)] font-bold text-lg">
+          <div
+            className="glass max-w-md w-full p-6 text-center space-y-3"
+            style={
+              pauseReason === "tab_leave_limit"
+                ? {
+                    backgroundColor: "#B4161B",
+                    borderColor: "#B4161B",
+                    color: "#FFFFFF",
+                  }
+                : undefined
+            }
+          >
+            <div
+              className="w-12 h-12 mx-auto rounded-full border flex items-center justify-center font-bold text-lg"
+              style={
+                pauseReason === "tab_leave_limit"
+                  ? {
+                      backgroundColor: "rgba(255,255,255,0.18)",
+                      borderColor: "rgba(255,255,255,0.4)",
+                      color: "#FFFFFF",
+                    }
+                  : {
+                      backgroundColor: "var(--warning-bg)",
+                      borderColor: "var(--warning-border)",
+                      color: "var(--warning)",
+                    }
+              }
+            >
               {pauseReason === "tab_leave_limit" ? "⚠" : "⏸"}
             </div>
-            <h2 className="font-display text-lg font-bold text-[var(--text)]">
+            <h2
+              className="font-display text-lg font-bold"
+              style={{ color: pauseReason === "tab_leave_limit" ? "#FFFFFF" : "var(--text)" }}
+            >
               {pauseReason === "tab_leave_limit"
                 ? "Peringatan: Terdeteksi Keluar Halaman (>3x)"
                 : "Halaman Anda Sedang Dijeda oleh Guru"}
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+            <p
+              className="text-xs sm:text-sm leading-relaxed"
+              style={{ color: pauseReason === "tab_leave_limit" ? "rgba(255,255,255,0.95)" : "var(--text-2)" }}
+            >
               {pauseReason === "tab_leave_limit"
                 ? "Anda terdeteksi meninggalkan halaman pengerjaan lebih dari 3 kali. Sesi dan waktu Anda dijeda otomatis. Silakan hubungi guru untuk mengizinkan Anda melanjutkan pengerjaan."
                 : "Waktu pengerjaan Anda dihentikan sementara. Anda dapat melanjutkan pengerjaan dengan sisa waktu yang ada setelah guru mengaktifkan kembali sesi Anda."}
