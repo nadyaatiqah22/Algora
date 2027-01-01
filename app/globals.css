@@ -66,6 +66,12 @@
   --blob-b: transparent;
   --skeleton-highlight: rgba(255, 255, 255, 0.5);
   --focus-ring: #2F7BFF;
+  --hint-1-bg: #e5c185;
+  --hint-2-bg: #f0daa5;
+  --hint-3-bg: #fbf2c4;
+  --hint-4-bg: #dae0b8;
+  --hint-5-bg: #b8cdab;
+  --hint-text: #0A1640;
   color-scheme: light;
 }
 
@@ -125,6 +131,12 @@
   --blob-b: transparent;
   --skeleton-highlight: rgba(255, 255, 255, 0.08);
   --focus-ring: #2F7BFF;
+  --hint-1-bg: #c7522a;
+  --hint-2-bg: #cb6036;
+  --hint-3-bg: #cf6e41;
+  --hint-4-bg: #d68a58;
+  --hint-5-bg: #dea66f;
+  --hint-text: #FFFFFF;
   color-scheme: dark;
 }
 

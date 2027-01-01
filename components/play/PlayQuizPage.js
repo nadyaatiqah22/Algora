@@ -694,11 +694,11 @@ export default function PlayQuizPage({ params }) {
             <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
               {hints.map((h) => {
                 const stageColors = {
-                  1: { bg: "#0B47C2", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
-                  2: { bg: "#0F766E", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
-                  3: { bg: "#4338CA", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
-                  4: { bg: "#FFC800", text: "#0A1640", badgeBg: "rgba(10,22,64,0.14)" },
-                  5: { bg: "#146C37", text: "#FFFFFF", badgeBg: "rgba(255,255,255,0.2)" },
+                  1: { bg: "var(--hint-1-bg)", text: "var(--hint-text)", badgeBg: "rgba(0,0,0,0.12)" },
+                  2: { bg: "var(--hint-2-bg)", text: "var(--hint-text)", badgeBg: "rgba(0,0,0,0.12)" },
+                  3: { bg: "var(--hint-3-bg)", text: "var(--hint-text)", badgeBg: "rgba(0,0,0,0.12)" },
+                  4: { bg: "var(--hint-4-bg)", text: "var(--hint-text)", badgeBg: "rgba(0,0,0,0.12)" },
+                  5: { bg: "var(--hint-5-bg)", text: "var(--hint-text)", badgeBg: "rgba(0,0,0,0.12)" },
                 };
                 const style = stageColors[h.step] || stageColors[1];
 
